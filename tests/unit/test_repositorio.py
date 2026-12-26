@@ -77,6 +77,20 @@ class RepositorioCapturasTest(unittest.TestCase):
     def tearDown(self) -> None:
         self.temp_dir.cleanup()
 
+    def test_reabrir_historial_con_indices_por_captura(self) -> None:
+        RepositorioCapturas(self.ruta)
+        conexion = abrir_conexion(self.ruta)
+        try:
+            for modulo in ("disco", "procesos", "red", "usuarios"):
+                with self.subTest(modulo=modulo):
+                    columnas = conexion.execute(
+                        "SELECT name FROM pragma_index_info(?)",
+                        (f"idx_{modulo}_captura",),
+                    )
+                    self.assertEqual([fila[0] for fila in columnas], ["id_captura"])
+        finally:
+            conexion.close()
+
     def test_crear_y_obtener_captura_completa(self) -> None:
         id_captura = self.repositorio.crear_captura(
             _captura_completa(),
