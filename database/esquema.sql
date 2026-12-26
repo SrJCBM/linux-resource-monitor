@@ -73,3 +73,9 @@ CREATE TABLE IF NOT EXISTS usuarios_metricas (
     inicio_sesion      DATETIME,
     FOREIGN KEY (id_captura) REFERENCES capturas(id_captura) ON DELETE CASCADE
 );
+
+-- Búsquedas de detalle y eliminación en cascada por captura.
+CREATE INDEX IF NOT EXISTS idx_disco_captura ON disco_metricas(id_captura);
+CREATE INDEX IF NOT EXISTS idx_procesos_captura ON procesos_metricas(id_captura);
+CREATE INDEX IF NOT EXISTS idx_red_captura ON red_metricas(id_captura);
+CREATE INDEX IF NOT EXISTS idx_usuarios_captura ON usuarios_metricas(id_captura);
