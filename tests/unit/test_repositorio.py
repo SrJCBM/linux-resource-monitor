@@ -196,6 +196,13 @@ class RepositorioCapturasTest(unittest.TestCase):
         self.assertEqual((primera, segunda, tercera), (1, 2, 3))
         self.assertIsNotNone(self.repositorio.obtener_captura(segunda))
 
+    def test_error_tras_insertar_un_proceso_revierte_la_captura(self) -> None:
+        datos = _captura_completa()
+        datos["procesos"] = [{"pid": 1, "nombre_proceso": "init"}, {"pid": 2}]
+        with self.assertRaises(KeyError):
+            self.repositorio.crear_captura(datos)
+        self.assertEqual(self.repositorio.listar_capturas(), [])
+
     def test_error_en_metrica_revierte_toda_la_captura(self) -> None:
         datos = _captura_completa()
         datos["cpu"] = {"modelo": "incompleta"}

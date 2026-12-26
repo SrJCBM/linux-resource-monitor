@@ -188,7 +188,7 @@ class RepositorioCapturas:
                 espacio_usado_gb, espacio_libre_gb, porcentaje_uso
             ) VALUES (?, ?, ?, ?, ?, ?, ?)
             """,
-            [
+            (
                 (
                     id_captura,
                     disco["sistema_archivos"],
@@ -199,7 +199,7 @@ class RepositorioCapturas:
                     disco.get("porcentaje_uso"),
                 )
                 for disco in discos
-            ],
+            ),
         )
 
     @staticmethod
@@ -214,7 +214,7 @@ class RepositorioCapturas:
                 id_captura, pid, nombre_proceso, estado, usuario_propietario
             ) VALUES (?, ?, ?, ?, ?)
             """,
-            [
+            (
                 (
                     id_captura,
                     proceso["pid"],
@@ -223,7 +223,7 @@ class RepositorioCapturas:
                     proceso.get("usuario_propietario"),
                 )
                 for proceso in procesos
-            ],
+            ),
         )
 
     @staticmethod
@@ -237,7 +237,7 @@ class RepositorioCapturas:
                 bytes_enviados, paquetes_recibidos, paquetes_enviados
             ) VALUES (?, ?, ?, ?, ?, ?, ?)
             """,
-            [
+            (
                 (
                     id_captura,
                     interfaz["interfaz"],
@@ -248,7 +248,7 @@ class RepositorioCapturas:
                     interfaz.get("paquetes_enviados"),
                 )
                 for interfaz in interfaces
-            ],
+            ),
         )
 
     @staticmethod
@@ -261,7 +261,7 @@ class RepositorioCapturas:
                 id_captura, nombre_usuario, terminal, inicio_sesion
             ) VALUES (?, ?, ?, ?)
             """,
-            [
+            (
                 (
                     id_captura,
                     usuario["nombre_usuario"],
@@ -269,7 +269,7 @@ class RepositorioCapturas:
                     normalizar_inicio_sesion(usuario.get("inicio_sesion")),
                 )
                 for usuario in usuarios
-            ],
+            ),
         )
 
     @staticmethod
